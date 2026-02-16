@@ -74,7 +74,7 @@ Todas as funcionalidades planejadas no escopo inicial foram entregues durante o 
 - Clone o repositório `git clone https://github.com/henriqueangelo/filmelier.git`
 - Entre na pasta do backend: `cd filmelier-backend`
 - Copie o arquivo `.env.example` e renomeie para `.env`
-- Abra o arquivo `.env` e adicione sua chave da API do tmdb aqui, link para conseguir a chave: `https://www.themoviedb.org/settings/api`
+- Abra o arquivo `.env` e adicione sua chave da API do tmdb aqui, link para conseguir a chave: `https://www.themoviedb.org/settings/api`, configure também o banco de dados
 - Volte para a pasta raiz
 - Instale as dependências do PHP antes de subir o serviço `docker compose run --rm backend composer install`
 - Rode o comando `docker compose up --build -d` (somente na primeira vez, depois rode apenas `docker compose up -d`)
