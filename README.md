@@ -6,7 +6,7 @@
 
 ### Resumo
 
-  Este trabalho propõe o desenvolvimento de um sistema web, "Filmelier", uma aplicação web full-stack projetada para solucionar a indecisão comum ao escolher filmes. O sistema contará com autenticação de usuários, permitindo que cada pessoa tenha sua própria "Biblioteca" de filmes assistidos, com espaço para comentários pessoais. A funcionalidade principal permitirá ao usuário selecionar até três filmes que gosta; com base nesses títulos, o backend analisará seus dados e consultará o banco de dados para sugerir filmes semelhantes. A lógica de recomendação será personalizada, excluindo automaticamente os filmes que o usuário já marcou como assistido em sua biblioteca. O projeto empregará um frontend moderno em React, um backend robusto em PHP com o framework Laravel, e um banco de dados PostgreSQL.
+  Este trabalho propõe o desenvolvimento de um sistema web, "Filmelier", uma aplicação web full-stack projetada para solucionar a indecisão comum ao escolher filmes. O sistema contará com autenticação de usuários, permitindo que cada pessoa tenha sua própria "Biblioteca" de filmes assistidos, com espaço para comentários pessoais. A funcionalidade principal permitirá ao usuário selecionar até três filmes que gosta, com base nesses títulos, o backend analisará seus dados e consultará o banco de dados para sugerir filmes semelhantes. A lógica de recomendação será personalizada, excluindo automaticamente os filmes que o usuário já marcou como assistido em sua biblioteca. O projeto empregará um frontend moderno em React, um backend robusto em PHP com o framework Laravel, e um banco de dados PostgreSQL.
 
 
 ### 1. Funcionalidades implementadas
