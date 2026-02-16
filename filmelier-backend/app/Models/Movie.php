@@ -24,23 +24,6 @@ class Movie extends Model
         'genre_ids' => 'array',
     ];
 
-    //protected $appends = ['genre_ids'];
-
-    // public function genres(): BelongsToMany
-    // {
-    //     return $this->belongsToMany(Genre::class, 'genre_movie');
-    // }
-
-    // public function getGenreIdsAttribute()
-    // {
-    //     // Se a relação de gêneros já estiver carregada, extraímos os IDs
-    //     if ($this->relationLoaded('genres')) {
-    //         return $this->genres->pluck('id')->toArray();
-    //     }
-        
-    //     return [];
-    // }
-    
     public function users(): BelongsToMany
     {
         return $this->belongsToMany(User::class, 'user_movie_library')

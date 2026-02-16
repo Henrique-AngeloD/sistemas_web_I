@@ -13,9 +13,9 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('movies', function (Blueprint $table) {
-            $table->unsignedBigInteger('id')->primary(); // ID do TMDb
+            $table->unsignedBigInteger('id')->primary();
             $table->string('title');
-            $table->jsonb('genre_ids')->nullable(); // Guardará [28, 12, 16]
+            $table->jsonb('genre_ids')->nullable();
             $table->text('overview')->nullable();
             $table->string('poster_path')->nullable();
             $table->float('vote_average')->default(0);

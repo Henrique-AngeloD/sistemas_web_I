@@ -14,7 +14,6 @@ class LibraryController extends Controller
         /** @var \App\Models\User $user */
         $user = Auth::user();
 
-        // O orderBy garante que os últimos assistidos apareçam primeiro
         $movies = $user->libraryMovies()
             ->orderBy('user_movie_library.created_at', 'desc')
             ->get();
@@ -27,7 +26,7 @@ class LibraryController extends Controller
         $request->validate([
             'tmdb_id' => 'required|integer',
             'comment' => 'nullable|string',
-            'rating'  => 'nullable|integer|min:0|max:10' // Adicionado
+            'rating'  => 'nullable|integer|min:0|max:10'
         ]);
 
         $movie = Movie::find($request->tmdb_id);
@@ -42,7 +41,7 @@ class LibraryController extends Controller
         $user->libraryMovies()->syncWithoutDetaching([
             $movie->id => [
                 'comment' => $request->comment,
-                'rating'  => $request->rating, // Adicionado
+                'rating'  => $request->rating,
                 'watched' => true
             ]
         ]);
@@ -54,7 +53,7 @@ class LibraryController extends Controller
     {
         $request->validate([
             'comment' => 'nullable|string',
-            'rating'  => 'nullable|integer|min:0|max:10' // Adicionado
+            'rating'  => 'nullable|integer|min:0|max:10'
         ]);
 
         /** @var \App\Models\User $user */
@@ -62,7 +61,7 @@ class LibraryController extends Controller
 
         $user->libraryMovies()->updateExistingPivot($id, [
             'comment' => $request->comment,
-            'rating'  => $request->rating // Adicionado
+            'rating'  => $request->rating
         ]);
 
         return response()->json(['message' => 'Biblioteca atualizada!']);

@@ -54,14 +54,18 @@ const Home = () => {
     const generateRecommendations = async () => {
         if (selectedMovies.length !== 3) return;
         setLoading(true);
-        
+
         try {
             const allGenres = selectedMovies.flatMap(m => m.genre_ids || []);
             const uniqueGenres = [...new Set(allGenres)];
+            const releaseYears = selectedMovies
+                .map(movie => movie.release_date ? new Date(movie.release_date).getFullYear() : null)
+                .filter(year => year !== null && !isNaN(year));
 
             const response = await api.post('/recommend', {
                 genre_ids: uniqueGenres,
                 exclude_tmdb_ids: selectedMovies.map(m => m.id),
+                release_years: releaseYears,
                 titles: selectedMovies.map(m => m.title)
             });
             

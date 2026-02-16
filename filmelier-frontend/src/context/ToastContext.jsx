@@ -6,7 +6,6 @@ const ToastContext = createContext();
 export const ToastProvider = ({ children }) => {
     const [toast, setToast] = useState({ show: false, message: '', type: 'success' });
 
-    // useCallback garante que a função não mude a cada renderização
     const showToast = useCallback((message, type = 'success') => {
         setToast({ show: true, message, type });
     }, []);
@@ -29,7 +28,6 @@ export const ToastProvider = ({ children }) => {
     );
 };
 
-// Hook customizado para facilitar o uso
 export const useToast = () => {
     const context = useContext(ToastContext);
     if (!context) {

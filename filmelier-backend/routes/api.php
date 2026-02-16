@@ -7,11 +7,9 @@ use App\Http\Controllers\Api\MovieController;
 use App\Http\Controllers\Api\LibraryController;
 use App\Http\Controllers\Api\RecommendationController;
 
-// Rotas Públicas
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
 
-// Rotas Protegidas (Exigem Login)
 Route::middleware('auth:sanctum')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout']);
     Route::get('/user', [AuthController::class, 'user']);

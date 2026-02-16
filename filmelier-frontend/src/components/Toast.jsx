@@ -4,7 +4,7 @@ const Toast = ({ message, type = 'success', onClose }) => {
     useEffect(() => {
         const timer = setTimeout(() => {
             onClose();
-        }, 3000); // Some após 3 segundos
+        }, 3000);
         return () => clearTimeout(timer);
     }, [onClose]);
 

@@ -20,7 +20,7 @@ class MovieSeeder extends Seeder
             return;
         }
 
-        // 500 páginas = 10.000 filmes.
+        // 500 páginas = 10.000 filmes. São 20 filmes por página.
         $totalPages = 500;
 
         $this->command->info("Iniciando a importação de $totalPages páginas diretamente para JSONB...");
@@ -43,7 +43,6 @@ class MovieSeeder extends Seeder
                     $releaseDate = !empty($data['release_date']) ? $data['release_date'] : null;
 
                     try {
-                        // Agora usamos 'id' (TMDb) como nossa chave primária real
                         Movie::updateOrCreate(
                             ['id' => $data['id']], 
                             [
@@ -52,7 +51,6 @@ class MovieSeeder extends Seeder
                                 'poster_path'  => $data['poster_path'] ?? null,
                                 'release_date' => $releaseDate,
                                 'vote_average' => $data['vote_average'] ?? 0,
-                                // Salvamos o array de IDs puro, sem tradução!
                                 'genre_ids'    => $data['genre_ids'] ?? [], 
                             ]
                         );
@@ -63,7 +61,6 @@ class MovieSeeder extends Seeder
                 }
             } else {
                 $this->command->error("Erro na página $i. Status: " . $response->status());
-                // Se bater no rate limit do TMDb, dá uma respirada
                 sleep(1);
             }
         }
