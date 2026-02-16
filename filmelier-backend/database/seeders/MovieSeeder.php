@@ -23,7 +23,7 @@ class MovieSeeder extends Seeder
         // 500 páginas = 10.000 filmes. São 20 filmes por página.
         $totalPages = 500;
 
-        $this->command->info("Iniciando a importação de $totalPages páginas diretamente para JSONB...");
+        $this->command->info("Iniciando a importação de $totalPages páginas...");
 
         for ($i = 1; $i <= $totalPages; $i++) {
 
